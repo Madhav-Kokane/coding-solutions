@@ -10,6 +10,8 @@ Notice that the solution set must not contain duplicate triplets.
 
  
 
+Original
+C++
  **Example 1:** 
 
 ```
@@ -52,9 +54,9 @@ Explanation: The only possible triplet sums up to 0.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 42 ms (beats 85.37%)  
-**Memory:** 29.2 MB (beats 27.84%)  
-**Submitted:** 2026-09-27T04:19:59.557Z  
+**Runtime:** 48 ms (beats 59.63%)  
+**Memory:** 28.9 MB (beats 82.25%)  
+**Submitted:** 2026-11-28T13:27:55.587Z  
 
 ```cpp
 class Solution {
@@ -65,35 +67,36 @@ public:
         vector<vector<int>> result;
 
         for(int start=0;start<n;start++){
+            
             if(start>0 && nums[start]==nums[start-1]){
                 continue;
             }
 
+            int high=n-1;
             int mid=start+1;
-            int end=n-1;
-
-            while(mid<end){
-                int sum=nums[start]+nums[mid]+nums[end];
-                if(sum==0){
-                    result.push_back({nums[start],nums[mid],nums[end]});
+            while(mid<high){
+                int sum=nums[start]+nums[mid]+nums[high];
+                if(sum == 0){
+                    result.push_back({nums[start],nums[mid],nums[high]});
                     mid++;
-                    end--;
+                    high--;
 
-                    while(mid<end && nums[mid]==nums[mid-1]){
+                    while(mid<high && nums[mid]==nums[mid-1]){
                         mid++;
                     }
 
-                    while(mid<end &&  nums[end]==nums[end+1]){
-                        end--;
+                    while(mid<high && nums[high]==nums[high+1]){
+                        high--;
                     }
                 }else if(sum<0){
                     mid++;
                 }else{
-                    end--;
+                    high--;
                 }
             }
         }
         return result;
+       
     }
 };
 ```
