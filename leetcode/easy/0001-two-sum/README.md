@@ -12,6 +12,8 @@ You can return the answer in any order.
 
  
 
+Original
+Java
  **Example 1:** 
 
  **Input:**  `nums = [2,7,11,15], target = 9`
@@ -58,9 +60,9 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 58.80%)  
-**Memory:** 46.5 MB (beats 92.48%)  
-**Submitted:** 2026-11-01T12:36:58.929Z  
+**Runtime:** 3 ms (beats 59.88%)  
+**Memory:** 46.9 MB (beats 36.08%)  
+**Submitted:** 2026-11-29T17:41:19.673Z  
 
 ```java
 class Solution {
