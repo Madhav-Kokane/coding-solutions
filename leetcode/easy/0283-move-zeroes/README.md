@@ -10,6 +10,8 @@ Given an integer array `nums`, move all `0`'s to the end of it while maintaining
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -39,25 +41,29 @@ Output: [0]
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 23.8 MB (beats 55.23%)  
-**Submitted:** 2026-10-03T05:22:41.672Z  
+**Language:** Java  
+**Runtime:** 2 ms (beats 95.93%)  
+**Memory:** 47.2 MB (beats 70.66%)  
+**Submitted:** 2026-11-30T09:31:35.919Z  
 
-```cpp
+```java
 class Solution {
-public:
-    void moveZeroes(vector<int>& nums) {
-        int left=0;
-        int n=nums.size();
-        for(int i=0;i<n;i++){
-            if(nums[i]!=0){
-                swap(nums[i],nums[left]);
-                left++;
+    public void moveZeroes(int[] nums) {
+        int back=0;
+        int front=0;
+        for(int i=0;i<nums.length;i++){
+            if(nums[i] != 0){
+                int temp=nums[front];
+                nums[front]=nums[back];
+                nums[back]=temp;
+                back++;
+                front++;
+            }else{
+                front++;
             }
         }
     }
-};
+}
 ```
 
 ---
