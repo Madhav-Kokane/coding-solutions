@@ -14,6 +14,8 @@ Return  *the  **leftmost pivot index***. If no such index exists, return `-1`.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -60,38 +62,38 @@ Right sum = nums[1] + nums[2] = 1 + -1 = 0
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 4 ms (beats 14.14%)  
-**Memory:** 37.8 MB (beats 5.02%)  
-**Submitted:** 2026-09-03T11:13:11.185Z  
+**Language:** Java  
+**Runtime:** 1 ms (beats 99.57%)  
+**Memory:** 46.8 MB (beats 83.22%)  
+**Submitted:** 2026-11-30T09:42:57.344Z  
 
-```cpp
+```java
 class Solution {
-public:
-    int pivotIndex(vector<int>& nums) {
+    public int pivotIndex(int[] nums) {
+        int n=nums.length;
         int sum=0;
-        int n=nums.size();
-        vector<int> lTor;
-        for(auto it : nums){
-            lTor.push_back(sum);
-            sum+=it;
+        int[] LtoR=new int[n];
+        for(int i=0;i<n;i++){
+            LtoR[i]=sum;
+            sum+=nums[i];
         }
 
+        int[] RtoL=new int[n];
         sum=0;
-        vector<int> rTol(n);
         for(int i=n-1;i>=0;i--){
-            rTol[i]=sum;
+            RtoL[i]=sum;
             sum+=nums[i];
         }
 
         for(int i=0;i<n;i++){
-            if(lTor[i] == rTol[i]){
+            if(LtoR[i] == RtoL[i]){
                 return i;
             }
         }
+
         return -1;
     }
-};
+}
 ```
 
 ---
