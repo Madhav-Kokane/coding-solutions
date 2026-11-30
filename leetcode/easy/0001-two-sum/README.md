@@ -60,26 +60,28 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 ## Solution
 
 **Language:** Java  
-**Runtime:** 3 ms (beats 59.88%)  
-**Memory:** 46.9 MB (beats 36.08%)  
-**Submitted:** 2026-11-29T17:41:19.673Z  
+**Runtime:** 2 ms (beats 99.41%)  
+**Memory:** 46.7 MB (beats 45.33%)  
+**Submitted:** 2026-11-30T09:01:48.202Z  
 
 ```java
 class Solution {
     public int[] twoSum(int[] nums, int target) {
-        HashMap<Integer,Integer> hashMap=new HashMap<>();
+        
         int[] ans=new int[2];
+        HashMap<Integer,Integer> hashCheck=new HashMap<>();
 
         for(int i=0;i<nums.length;i++){
-            int remain=target-nums[i];
-
-            if(hashMap.containsKey(remain)){
-                ans[0]=hashMap.get(remain);
-                ans[1]=i;
+            int diff=target-nums[i];
+            if(hashCheck.containsKey(diff)){
+                int num1=hashCheck.get(diff);
+                int num2=i;
+                ans[0]=num1;
+                ans[1]=num2;
                 return ans;
+            }else{
+                hashCheck.put(nums[i],i);
             }
-
-            hashMap.put(nums[i],i);
         }
         return ans;
     }
