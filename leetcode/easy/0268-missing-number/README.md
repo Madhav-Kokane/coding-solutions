@@ -8,6 +8,8 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
  
 
+Original
+Java
  **Example 1:** 
 
  **Input:**  nums = [3,0,1]
@@ -60,44 +62,29 @@ Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, ret
 
 ## Solution
 
-**Language:** C++  
+**Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 21.8 MB (beats 38.66%)  
-**Submitted:** 2026-09-03T11:24:34.639Z  
+**Memory:** 46.7 MB (beats 75.47%)  
+**Submitted:** 2026-11-30T09:53:52.083Z  
 
-```cpp
+```java
 class Solution {
-public:
-    int missingNumber(vector<int>& nums) {
-        /*
-        unordered_set<int> st;
-        for(auto it : nums){
-            st.insert({it});
+    public int missingNumber(int[] nums) {
+        int sumn=0;
+        int n=nums.length;
+        for(int i=0;i<n;i++){
+            sumn+=nums[i];
         }
 
-        int n=nums.size();
-        for(int i=0;i<=n;i++){
-            if(st.find(i) == st.end()){
-                return i;
-            }
-        }
-        return -1;
-        */
+        int totalSumn=(n*(n+1))/2;
 
-        int n=nums.size();
-        vector<bool> present(n+1,false);
-        for(auto it : nums){
-            present[it]=true;
-        }
-
-        for(int i=0;i<present.size();i++){
-            if(present[i] == false){
-                return i;
-            }
-        }
-        return -1;
+        // if((totalSumn-sumn) == 0){
+        //     return n;
+        // }
+        return totalSumn-sumn;
+        
     }
-};
+}
 ```
 
 ---
