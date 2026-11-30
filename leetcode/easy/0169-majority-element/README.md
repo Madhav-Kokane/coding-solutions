@@ -10,6 +10,8 @@ The majority element is the element that appears more than `⌊n / 2⌋` times. 
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -41,32 +43,32 @@ Output: 2
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 41.9 MB (beats 26.00%)  
-**Submitted:** 2026-10-03T05:31:02.472Z  
+**Language:** Java  
+**Runtime:** 16 ms (beats 24.20%)  
+**Memory:** 54.4 MB (beats 98.27%)  
+**Submitted:** 2026-11-30T10:20:49.933Z  
 
-```cpp
+```java
 class Solution {
-public:
-    int majorityElement(vector<int>& nums) {
-        int n=nums.size();
-        int ele=nums[0];
-        int count=1;
-        for(int i=1;i<n;i++){
-            if(count == 0){
-                ele=nums[i];
-            }
+    public int majorityElement(int[] nums) {
+        HashMap<Integer,Integer> mp=new HashMap<>();
+        int n=nums.length;
 
-            if(nums[i]==ele){
-                count++;
-            }else{
-                count--;
+        for(int i=0;i<n;i++){
+            int num=nums[i];
+            mp.put(num,mp.getOrDefault(num,0)+1);
+        }
+
+        for(int i=0;i<n;i++){
+            int freq=mp.get(nums[i]);
+            int req=n/2;
+            if(freq>req){
+                return nums[i];
             }
         }
-        return ele;
+        return n/2;
     }
-};
+}
 ```
 
 ---
