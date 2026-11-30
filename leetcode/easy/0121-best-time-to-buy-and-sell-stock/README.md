@@ -12,6 +12,8 @@ Return  *the maximum profit you can achieve from this transaction*. If you canno
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -41,26 +43,25 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 ## Solution
 
 **Language:** Java  
-**Runtime:** 1 ms (beats 99.92%)  
-**Memory:** 93.9 MB (beats 91.15%)  
-**Submitted:** 2026-11-01T12:43:06.547Z  
+**Runtime:** 1 ms (beats 99.94%)  
+**Memory:** 93.7 MB (beats 86.41%)  
+**Submitted:** 2026-11-30T09:09:39.428Z  
 
 ```java
 class Solution {
     public int maxProfit(int[] prices) {
-        int maxValue=Integer.MIN_VALUE;
-        int n=prices.length;
-
+        int maxProfit=Integer.MIN_VALUE;
         int buy=prices[0];
-        for(int i=0;i<n;i++){
-            int profit=prices[i]-buy;
-            maxValue=Math.max(maxValue,profit);
+        for(int i=0;i<prices.length;i++){
+            int sell=prices[i];
+            int profit=sell-buy;
+            maxProfit=Math.max(maxProfit,profit);
 
-            if(prices[i]<buy){
-                buy=prices[i];
+            if(sell<buy){
+                buy=sell;
             }
         }
-        return maxValue;
+        return maxProfit;
     }
 }
 ```
