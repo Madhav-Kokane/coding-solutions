@@ -44,13 +44,14 @@ Output: 2
 ## Solution
 
 **Language:** Java  
-**Runtime:** 16 ms (beats 24.20%)  
-**Memory:** 54.4 MB (beats 98.27%)  
-**Submitted:** 2026-11-30T10:20:49.933Z  
+**Runtime:** 2 ms (beats 92.77%)  
+**Memory:** 62.4 MB (beats 66.31%)  
+**Submitted:** 2026-11-30T10:23:59.078Z  
 
 ```java
 class Solution {
     public int majorityElement(int[] nums) {
+        /*
         HashMap<Integer,Integer> mp=new HashMap<>();
         int n=nums.length;
 
@@ -67,6 +68,23 @@ class Solution {
             }
         }
         return n/2;
+        */
+
+        int n=nums.length;
+        int ele=nums[0];
+        int count=1;
+        for(int i=1;i<n;i++){
+            if(count == 0){
+                ele=nums[i];
+            }
+
+            if(ele==nums[i]){
+                count++;
+            }else{
+                count--;
+            }
+        }
+        return ele;
     }
 }
 ```
