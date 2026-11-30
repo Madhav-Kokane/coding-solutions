@@ -12,6 +12,8 @@ You must write an algorithm that runs in `O(n)` time and without using the div
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -43,41 +45,40 @@ Output: [0,0,9,0,0]
 ## Solution
 
 **Language:** Java  
-**Runtime:** 8 ms (beats 2.96%)  
-**Memory:** 70.7 MB (beats 69.49%)  
-**Submitted:** 2026-10-18T13:00:23.970Z  
+**Runtime:** 2 ms (beats 94.06%)  
+**Memory:** 64.3 MB (beats 88.57%)  
+**Submitted:** 2026-11-30T09:25:49.412Z  
 
 ```java
 class Solution {
     public int[] productExceptSelf(int[] nums) {
         int n=nums.length;
-        if(n==1){
-            return new int[]{1};
+        int[] ans=new int[n];
+        if(n == 1){
+            return ans;
         }
-        ArrayList<Integer> lTor=new ArrayList<>();
+
+        int[] LtoR=new int[n];
         int prod=1;
         for(int i=0;i<n;i++){
             prod=prod*nums[i];
-            lTor.add(prod);
+            LtoR[i]=prod;
         }
 
-
         prod=1;
-        ArrayList<Integer> rToL=new ArrayList<>(Collections.nCopies(n,0));
+        int[] RtoL=new int[n];
         for(int i=n-1;i>=0;i--){
             prod=prod*nums[i];
-            rToL.set(i,prod);
-        } 
+            RtoL[i]=prod;
+        }
 
-        // ArrayList<Integer> ans=new ArrayList<>(n);
-        int[] ans=new int[n];
         for(int i=0;i<n;i++){
             if(i==0){
-                ans[i]=rToL.get(i+1);
+                ans[i]=RtoL[i+1];
             }else if(i == n-1){
-                ans[i]=lTor.get(i-1);
+                ans[i]=LtoR[i-1];
             }else{
-                ans[i]=lTor.get(i-1)*rToL.get(i+1);
+                ans[i]=LtoR[i-1] * RtoL[i+1];
             }
         }
         return ans;
