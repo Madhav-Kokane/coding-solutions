@@ -9,7 +9,7 @@ Given an integer array `nums`, find the subarray with the largest sum, and retur
  
 
 Original
-C++
+Java
  **Example 1:** 
 
 ```
@@ -50,29 +50,27 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 71.6 MB (beats 66.69%)  
-**Submitted:** 2026-11-21T15:23:27.824Z  
+**Language:** Java  
+**Runtime:** 1 ms (beats 100.00%)  
+**Memory:** 76.7 MB (beats 74.28%)  
+**Submitted:** 2026-11-30T09:38:14.927Z  
 
-```cpp
+```java
 class Solution {
-public:
-    int maxSubArray(vector<int>& nums) {
-        int sumn=0;
-        int maxSum=INT_MIN;
-        for(int i=0;i<nums.size();i++){
-            sumn=sumn+nums[i];
-            maxSum=max(maxSum,sumn);
-
-            if(sumn<0){
-                sumn=0;
+    public int maxSubArray(int[] nums) {
+        int n=nums.length;
+        int maxSub=Integer.MIN_VALUE;
+        int sum=0;
+        for(int i=0;i<n;i++){
+            sum=sum+nums[i];
+            maxSub=Math.max(maxSub,sum);
+            if(sum<0){
+                sum=0;
             }
         }
-
-        return maxSum;
+        return maxSub;
     }
-};
+}
 ```
 
 ---
