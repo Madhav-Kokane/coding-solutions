@@ -1,15 +1,16 @@
 class Solution {
     public int maximumWealth(int[][] accounts) {
-       int maxVal=Integer.MIN_VALUE;
-       int rows=accounts.length;
-       int cols=accounts[0].length;
-       for(int i=0;i<rows;i++){
-            int sum=0;
-            for(int j=0;j<cols;j++){
-                sum += accounts[i][j];
+        int rowSize=accounts.length;
+        int colsSize=accounts[0].length;
+
+        int maxWealth=Integer.MIN_VALUE;
+        for(int i=0;i<rowSize;i++){
+            int wealth=0;
+            for(int j=0;j<colsSize;j++){
+                wealth+=accounts[i][j];
             }
-            maxVal=Math.max(maxVal,sum);
-       }
-       return maxVal;
+            maxWealth=Math.max(maxWealth,wealth);
+        }
+        return maxWealth;
     }
 }
