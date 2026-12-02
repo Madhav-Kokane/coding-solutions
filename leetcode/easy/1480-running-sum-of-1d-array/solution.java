@@ -1,13 +1,13 @@
 class Solution {
     public int[] runningSum(int[] nums) {
-        int size=nums.length;
-        int result[]=new int[size];
-
-        int temp=0;
-        for(int i=0;i<size;i++){
-            temp+=nums[i];
-            result[i]=temp;
+        int n=nums.length;
+        int[] runningSum=new int[n];
+        int sum=0;
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+            runningSum[i]=sum;
         }
-        return result;
+
+        return runningSum;
     }
 }
