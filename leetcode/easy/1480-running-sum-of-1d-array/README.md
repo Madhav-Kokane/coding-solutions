@@ -10,6 +10,8 @@ Return the running sum of `nums`.
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -43,25 +45,25 @@ Output: [3,4,6,16,17]
 
 ## Solution
 
-**Language:** C++  
-**Runtime:** 1 ms (beats 11.10%)  
-**Memory:** 12.7 MB (beats 12.44%)  
-**Submitted:** 2026-10-29T12:15:10.527Z  
+**Language:** Java  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 44.1 MB (beats 31.87%)  
+**Submitted:** 2026-12-02T12:06:52.555Z  
 
-```cpp
+```java
 class Solution {
-public:
-    vector<int> runningSum(vector<int>& nums) {
-        int n=nums.size();
-        vector<int> runSum(n,0);
-        runSum[0]=nums[0];
-        for(int i=1;i<n;i++){
-            runSum[i]=runSum[i-1]+nums[i];
+    public int[] runningSum(int[] nums) {
+        int n=nums.length;
+        int[] runningSum=new int[n];
+        int sum=0;
+        for(int i=0;i<n;i++){
+            sum+=nums[i];
+            runningSum[i]=sum;
         }
 
-        return runSum;
+        return runningSum;
     }
-};
+}
 ```
 
 ---
