@@ -10,6 +10,8 @@ A customer's  **wealth**  is the amount of money they have in all their bank acc
 
  
 
+Original
+Java
  **Example 1:** 
 
 ```
@@ -53,30 +55,28 @@ Output: 17
 
 ## Solution
 
-**Language:** C++  
+**Language:** Java  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 11.3 MB (beats 55.12%)  
-**Submitted:** 2026-09-25T06:54:45.551Z  
+**Memory:** 44 MB (beats 66.64%)  
+**Submitted:** 2026-12-02T12:12:07.153Z  
 
-```cpp
+```java
 class Solution {
-public:
-    int maximumWealth(vector<vector<int>>& accounts) {
-        int rowSize = accounts.size();
-        int colSize = accounts[0].size();
+    public int maximumWealth(int[][] accounts) {
+        int rowSize=accounts.length;
+        int colsSize=accounts[0].length;
 
-        int maxWealth = INT_MIN;
-        for (int i = 0; i < rowSize; i++) {
-            int sumn = 0;
-            for (int j = 0; j < colSize; j++) {
-                sumn += accounts[i][j];
+        int maxWealth=Integer.MIN_VALUE;
+        for(int i=0;i<rowSize;i++){
+            int wealth=0;
+            for(int j=0;j<colsSize;j++){
+                wealth+=accounts[i][j];
             }
-            maxWealth = max(maxWealth, sumn);
+            maxWealth=Math.max(maxWealth,wealth);
         }
-
         return maxWealth;
     }
-};
+}
 ```
 
 ---
