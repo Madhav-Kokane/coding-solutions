@@ -11,12 +11,11 @@ A customer's  **wealth**  is the amount of money they have in all their bank acc
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
-Input: accounts = [[1,2,3],[3,2,1]]
-Output: 6
+Input:accounts = [[1, 2, 3], [3, 2, 1]]Output: 6
 Explanation:
 1st customer has wealth = 1 + 2 + 3 = 6
 2nd customer has wealth = 3 + 2 + 1 = 6
@@ -27,8 +26,7 @@ Both customers are considered the richest with a wealth of 6 each, so return 6.
  **Example 2:** 
 
 ```
-Input: accounts = [[1,5],[7,3],[3,5]]
-Output: 10
+Input:accounts = [[1, 5], [7, 3], [3, 5]]Output: 10
 Explanation: 
 1st customer has wealth = 6
 2nd customer has wealth = 10 
@@ -39,8 +37,7 @@ The 2nd customer is the richest with a wealth of 10.
  **Example 3:** 
 
 ```
-Input: accounts = [[2,8,7],[7,1,3],[1,9,5]]
-Output: 17
+Input:accounts = [[2, 8, 7], [7, 1, 3], [1, 9, 5]]Output: 17
 
 ```
 
@@ -55,28 +52,25 @@ Output: 17
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 44 MB (beats 66.64%)  
-**Submitted:** 2026-12-02T12:12:07.153Z  
+**Memory:** 19.2 MB (beats 72.38%)  
+**Submitted:** 2026-12-09T10:21:56.501Z  
 
-```java
-class Solution {
-    public int maximumWealth(int[][] accounts) {
-        int rowSize=accounts.length;
-        int colsSize=accounts[0].length;
+```py
+class Solution:
+    def maximumWealth(self, accounts: list[list[int]]) -> int:
+        maxWealth=float('-inf')
+        
 
-        int maxWealth=Integer.MIN_VALUE;
-        for(int i=0;i<rowSize;i++){
-            int wealth=0;
-            for(int j=0;j<colsSize;j++){
-                wealth+=accounts[i][j];
-            }
-            maxWealth=Math.max(maxWealth,wealth);
-        }
-        return maxWealth;
-    }
-}
+        for i in accounts:
+            sum=0
+            for j in i:
+                sum+=j
+            maxWealth=max(maxWealth,sum)
+        return maxWealth
+
+        
 ```
 
 ---
