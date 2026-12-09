@@ -48,24 +48,41 @@ Output: [1,2,1,2]
 ## Solution
 
 **Language:** Python  
-**Runtime:** 60 ms (beats 90.10%)  
-**Memory:** 19.2 MB (beats 78.05%)  
-**Submitted:** 2026-12-09T10:29:13.520Z  
+**Runtime:** 63 ms (beats 74.64%)  
+**Memory:** 19.2 MB (beats 55.88%)  
+**Submitted:** 2026-12-09T10:35:55.263Z  
 
 ```py
 class Solution:
     def shuffle(self, nums: List[int], n: int) -> List[int]:
-        result_list=list()
-        i=0
-        j=n
-        cnt=0
-        while cnt<n:
-            result_list.append(nums[i])
-            i+=1
-            result_list.append(nums[j])
-            j+=1
-            cnt+=1
-        return result_list
+        result=list()
+        ind=0
+        y=0
+        z=n
+        nums_len=len(nums)
+        for i in range(0,nums_len):
+            if i%2==0:
+                result.append(nums[y])
+                y+=1
+            else:
+                result.append(nums[z])
+                z+=1
+
+        return result
+        # result_list=list()
+        # i=0
+        # j=n
+        # cnt=0
+        # while cnt<n:
+        #     result_list.append(nums[i])
+        #     i+=1
+        #     result_list.append(nums[j])
+        #     j+=1
+        #     cnt+=1
+        # return result_list
+
+    
+        
 ```
 
 ---
