@@ -11,28 +11,25 @@ Return the running sum of `nums`.
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
-Input: nums = [1,2,3,4]
-Output: [1,3,6,10]
+Input:nums = [1, 2, 3, 4]Output: [1,3,6,10]
 Explanation: Running sum is obtained as follows: [1, 1+2, 1+2+3, 1+2+3+4].
 ```
 
  **Example 2:** 
 
 ```
-Input: nums = [1,1,1,1,1]
-Output: [1,2,3,4,5]
+Input:nums = [1, 1, 1, 1, 1]Output: [1,2,3,4,5]
 Explanation: Running sum is obtained as follows: [1, 1+1, 1+1+1, 1+1+1+1, 1+1+1+1+1].
 ```
 
  **Example 3:** 
 
 ```
-Input: nums = [3,1,2,10,1]
-Output: [3,4,6,16,17]
+Input:nums = [3, 1, 2, 10, 1]Output: [3,4,6,16,17]
 
 ```
 
@@ -45,25 +42,22 @@ Output: [3,4,6,16,17]
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 44.1 MB (beats 31.87%)  
-**Submitted:** 2026-12-02T12:06:52.555Z  
+**Memory:** 19.2 MB (beats 43.33%)  
+**Submitted:** 2026-12-09T10:14:58.612Z  
 
-```java
-class Solution {
-    public int[] runningSum(int[] nums) {
-        int n=nums.length;
-        int[] runningSum=new int[n];
-        int sum=0;
-        for(int i=0;i<n;i++){
-            sum+=nums[i];
-            runningSum[i]=sum;
-        }
+```py
+class Solution:
+    def runningSum(self, nums: list[int]) -> list[int]:
+        result=list()
+        sumn=0
 
-        return runningSum;
-    }
-}
+        for i in nums:
+            sumn+=i
+            result.append(sumn)
+        return result
+        
 ```
 
 ---
