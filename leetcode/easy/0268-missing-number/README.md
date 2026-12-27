@@ -4,17 +4,17 @@
 
 ## Problem
 
-Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, return  *the only number in the range that is missing from the array.* 
+Given an array `nums` containing `n` distinct numbers in the range `[0, n]`, return *the only number in the range that is missing from the array.* 
 
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
- **Input:**  nums = [3,0,1]
+ **Input:** nums = [3,0,1]
 
- **Output:**  2
+ **Output:** 2
 
  **Explanation:** 
 
@@ -22,9 +22,9 @@ Java
 
  **Example 2:** 
 
- **Input:**  nums = [0,1]
+ **Input:** nums = [0,1]
 
- **Output:**  2
+ **Output:** 2
 
  **Explanation:** 
 
@@ -32,9 +32,9 @@ Java
 
  **Example 3:** 
 
- **Input:**  nums = [9,6,4,2,3,5,7,0,1]
+ **Input:** nums = [9,6,4,2,3,5,7,0,1]
 
- **Output:**  8
+ **Output:** 8
 
  **Explanation:** 
 
@@ -51,40 +51,34 @@ Java
 
  **Constraints:** 
 
-- n == nums.length
-- 1 <= n <= 104
-- 0 <= nums[i] <= n
-- All the numbers of nums are unique.
+- `n == nums.length`
+- `1 <= n <= 104`
+- `0 <= nums[i] <= n`
+- All the numbers of `nums` are **unique**.
 
  
 
- **Follow up:**  Could you implement a solution using only `O(1)` extra space complexity and `O(n)` runtime complexity?
+ **Follow up:** Could you implement a solution using only `O(1)` extra space complexity and `O(n)` runtime complexity?
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 46.7 MB (beats 75.47%)  
-**Submitted:** 2026-11-30T09:53:52.083Z  
+**Memory:** 20.3 MB (beats 58.58%)  
+**Submitted:** 2026-12-27T11:41:50.203Z  
 
-```java
-class Solution {
-    public int missingNumber(int[] nums) {
-        int sumn=0;
-        int n=nums.length;
-        for(int i=0;i<n;i++){
-            sumn+=nums[i];
-        }
+```py
+class Solution:
+    def missingNumber(self, nums: list[int]) -> int:
+        n=len(nums)
 
-        int totalSumn=(n*(n+1))/2;
-
-        // if((totalSumn-sumn) == 0){
-        //     return n;
-        // }
-        return totalSumn-sumn;
+        expected_sum=(n*(n+1))/2
+        sumn=0
+        for i in nums:
+            sumn+=i
         
-    }
-}
+        return int(expected_sum-sumn)
+        
 ```
 
 ---
