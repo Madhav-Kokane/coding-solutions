@@ -1,6 +1,6 @@
 class Solution:
     def maxSubArray(self, nums: list[int]) -> int:
-        maxSum=0
+        maxSum=-math.inf
         sumn=0
         for i in nums:
             sumn=sumn+i
