@@ -4,16 +4,16 @@
 
 ## Problem
 
-Given an integer array `nums`, return  *an array*  `answer`  *such that*  `answer[i]`  *is equal to the product of all the elements of*  `nums`  *except*  `nums[i]`.
+Given an integer array `nums`, return *an array* `answer` *such that* `answer[i]` *is equal to the product of all the elements of* `nums` *except* `nums[i]`.
 
-The product of any prefix or suffix of `nums` is  **guaranteed**  to fit in a  **32-bit**  integer.
+The product of any prefix or suffix of `nums` is **guaranteed** to fit in a **32-bit** integer.
 
 You must write an algorithm that runs in `O(n)` time and without using the division operation.
 
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
@@ -34,56 +34,53 @@ Output: [0,0,9,0,0]
 
  **Constraints:** 
 
-- 2 <= nums.length <= 105
-- -30 <= nums[i] <= 30
-- The input is generated such that answer[i] is guaranteed to fit in a 32-bit integer.
+- `2 <= nums.length <= 105`
+- `-30 <= nums[i] <= 30`
+- The input is generated such that `answer[i]` is **guaranteed** to fit in a **32-bit** integer.
 
  
 
- **Follow up:**  Can you solve the problem in `O(1)` extra space complexity? (The output array  **does not**  count as extra space for space complexity analysis.)
+ **Follow up:**  Can you solve the problem in `O(1)` extra space complexity? (The output array **does not** count as extra space for space complexity analysis.)
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 2 ms (beats 94.06%)  
-**Memory:** 64.3 MB (beats 88.57%)  
-**Submitted:** 2026-11-30T09:25:49.412Z  
+**Language:** Python  
+**Runtime:** 39 ms (beats 18.28%)  
+**Memory:** 27.7 MB (beats 13.41%)  
+**Submitted:** 2026-12-27T10:37:07.968Z  
 
-```java
-class Solution {
-    public int[] productExceptSelf(int[] nums) {
-        int n=nums.length;
-        int[] ans=new int[n];
-        if(n == 1){
-            return ans;
-        }
+```py
+class Solution:
+    def productExceptSelf(self, nums: list[int]) -> list[int]:
+        ltor=[]
+        rtol=[]
 
-        int[] LtoR=new int[n];
-        int prod=1;
-        for(int i=0;i<n;i++){
-            prod=prod*nums[i];
-            LtoR[i]=prod;
-        }
+        prod=1
+        for i in nums:
+            prod=prod*i
+            ltor.append(prod)
+        
 
-        prod=1;
-        int[] RtoL=new int[n];
-        for(int i=n-1;i>=0;i--){
-            prod=prod*nums[i];
-            RtoL[i]=prod;
-        }
+        prod=1
+        for i in range(len(nums)-1,-1,-1):
+            prod=prod*nums[i]
+            rtol.append(prod)
+        rtol.reverse()
+        
+        result=[]
 
-        for(int i=0;i<n;i++){
-            if(i==0){
-                ans[i]=RtoL[i+1];
-            }else if(i == n-1){
-                ans[i]=LtoR[i-1];
-            }else{
-                ans[i]=LtoR[i-1] * RtoL[i+1];
-            }
-        }
-        return ans;
-    }
-}
+        for i in range(0,len(nums)):
+            if i==0:
+                result.append(rtol[i+1])
+            elif i==len(nums)-1:
+                result.append(ltor[i-1])
+            else:
+                temp=ltor[i-1]*rtol[i+1]
+                result.append(temp)
+        return result
+
+
+        
 ```
 
 ---
