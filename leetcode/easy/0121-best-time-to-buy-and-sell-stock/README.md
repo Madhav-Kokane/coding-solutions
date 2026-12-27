@@ -6,18 +6,19 @@
 
 You are given an array `prices` where `prices[i]` is the price of a given stock on the `ith` day.
 
-You want to maximize your profit by choosing a  **single day**  to buy one stock and choosing a  **different day in the future**  to sell that stock.
+You want to maximize your profit by choosing a **single day** to buy one stock and choosing a **different day in the future** to sell that stock.
 
-Return  *the maximum profit you can achieve from this transaction*. If you cannot achieve any profit, return `0`.
+Return *the maximum profit you can achieve from this transaction*. If you cannot achieve any profit, return `0`.
 
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
-Input: prices = [7,1,5,3,6,4]
+Input:
+prices = [7, 1, 5, 3, 6, 4]
 Output: 5
 Explanation: Buy on day 2 (price = 1) and sell on day 5 (price = 6), profit = 6-1 = 5.
 Note that buying on day 2 and selling on day 1 is not allowed because you must buy before you sell.
@@ -27,7 +28,8 @@ Note that buying on day 2 and selling on day 1 is not allowed because you must b
  **Example 2:** 
 
 ```
-Input: prices = [7,6,4,3,1]
+Input:
+prices = [7, 6, 4, 3, 1]
 Output: 0
 Explanation: In this case, no transactions are done and the max profit = 0.
 
@@ -37,33 +39,29 @@ Explanation: In this case, no transactions are done and the max profit = 0.
 
  **Constraints:** 
 
-- 1 <= prices.length <= 105
-- 0 <= prices[i] <= 104
+- `1 <= prices.length <= 105`
+- `0 <= prices[i] <= 104`
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1 ms (beats 99.94%)  
-**Memory:** 93.7 MB (beats 86.41%)  
-**Submitted:** 2026-11-30T09:09:39.428Z  
+**Language:** Python  
+**Runtime:** 59 ms (beats 31.69%)  
+**Memory:** 28.7 MB (beats 37.03%)  
+**Submitted:** 2026-12-27T10:14:41.681Z  
 
-```java
-class Solution {
-    public int maxProfit(int[] prices) {
-        int maxProfit=Integer.MIN_VALUE;
-        int buy=prices[0];
-        for(int i=0;i<prices.length;i++){
-            int sell=prices[i];
-            int profit=sell-buy;
-            maxProfit=Math.max(maxProfit,profit);
+```py
+class Solution:
+    def maxProfit(self, prices: list[int]) -> int:
+        maxiprofit=0
+        buy=prices[0]
+        for i in range(1,len(prices)):
+            profit=prices[i]-buy
+            if prices[i]<buy:
+                buy=prices[i]
+            maxiprofit=max(maxiprofit,profit)
+        return maxiprofit
 
-            if(sell<buy){
-                buy=sell;
-            }
-        }
-        return maxProfit;
-    }
-}
+        
 ```
 
 ---
