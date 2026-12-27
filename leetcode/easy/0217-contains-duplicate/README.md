@@ -4,17 +4,17 @@
 
 ## Problem
 
-Given an integer array `nums`, return `true` if any value appears  **at least twice**  in the array, and return `false` if every element is distinct.
+Given an integer array `nums`, return `true` if any value appears **at least twice** in the array, and return `false` if every element is distinct.
 
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
- **Input:**  nums = [1,2,3,1]
+ **Input:** nums = [1,2,3,1]
 
- **Output:**  true
+ **Output:** true
 
  **Explanation:** 
 
@@ -22,9 +22,9 @@ The element 1 occurs at the indices 0 and 3.
 
  **Example 2:** 
 
- **Input:**  nums = [1,2,3,4]
+ **Input:** nums = [1,2,3,4]
 
- **Output:**  false
+ **Output:** false
 
  **Explanation:** 
 
@@ -32,38 +32,35 @@ All elements are distinct.
 
  **Example 3:** 
 
- **Input:**  nums = [1,1,1,3,3,4,3,2,4,2]
+ **Input:** nums = [1,1,1,3,3,4,3,2,4,2]
 
- **Output:**  true
+ **Output:** true
 
  
 
  **Constraints:** 
 
-- 1 <= nums.length <= 105
-- -109 <= nums[i] <= 109
+- `1 <= nums.length <= 105`
+- `-109 <= nums[i] <= 109`
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 20 ms (beats 38.67%)  
-**Memory:** 107.7 MB (beats 49.82%)  
-**Submitted:** 2026-11-30T09:12:41.902Z  
+**Language:** Python  
+**Runtime:** 14 ms (beats 76.23%)  
+**Memory:** 33.2 MB (beats 22.23%)  
+**Submitted:** 2026-12-27T10:20:10.764Z  
 
-```java
-class Solution {
-    public boolean containsDuplicate(int[] nums) {
-        HashSet<Integer> mp=new HashSet<>();
-        for(int i=0;i<nums.length;i++){
-            if(mp.contains(nums[i])){
-                return true;
-            }else{
-                mp.add(nums[i]);
-            }
-        }
-        return false;
-    }
-}
+```py
+class Solution:
+    def containsDuplicate(self, nums: list[int]) -> bool:
+        hashSet=set()
+        for i in nums:
+            if i in hashSet:
+                return True
+            else:
+                hashSet.add(i)
+        return False
+        
 ```
 
 ---
