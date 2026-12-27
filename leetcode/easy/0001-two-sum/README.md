@@ -4,21 +4,21 @@
 
 ## Problem
 
-You are given an array of integers `nums` and an integer `target`, return  *indices of the two numbers such that they add up to `target`*.
+You are given an array of integers `nums` and an integer `target`, return *indices of the two numbers such that they add up to `target`*.
 
-You may assume that each input would have  ***exactly *one solution**, and you may not use the* same* element twice.
+You may assume that each input would have ***exactly *one solution**, and you may not use the* same* element twice.
 
 You can return the answer in any order.
 
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
- **Input:**  `nums = [2,7,11,15], target = 9`
+ **Input:** `nums = [2,7,11,15], target = 9`
 
- **Output:**  `[0,1]`
+ **Output:** `[0,1]`
 
  **Explanation:** 
 
@@ -26,9 +26,9 @@ The sum of `nums[0]` and `nums[1]` is `2 + 7 = 9`, which equals the target. Ther
 
  **Example 2:** 
 
- **Input:**  `nums = [3,2,4], target = 6`
+ **Input:** `nums = [3,2,4], target = 6`
 
- **Output:**  `[1,2]`
+ **Output:** `[1,2]`
 
  **Explanation:** 
 
@@ -36,9 +36,9 @@ The sum of `nums[1]` and `nums[2]` is `2 + 4 = 6`, which equals the target. Ther
 
  **Example 3:** 
 
- **Input:**  `nums = [3,3], target = 6`
+ **Input:** `nums = [3,3], target = 6`
 
- **Output:**  `[0,1]`
+ **Output:** `[0,1]`
 
  **Explanation:** 
 
@@ -48,10 +48,10 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
  **Constraints:** 
 
-- 2 <= nums.length <= 104
-- -109 <= nums[i] <= 109
-- -109 <= target <= 109
-- Only one valid answer exists.
+- `2 <= nums.length <= 104`
+- `-109 <= nums[i] <= 109`
+- `-109 <= target <= 109`
+- **Only one valid answer exists.** 
 
  
 
@@ -59,33 +59,25 @@ The sum of `nums[0]` and `nums[1]` is `3 + 3 = 6`, which equals the target. Ther
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 2 ms (beats 99.41%)  
-**Memory:** 46.7 MB (beats 45.33%)  
-**Submitted:** 2026-11-30T09:01:48.202Z  
+**Language:** Python  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 20.3 MB (beats 38.27%)  
+**Submitted:** 2026-12-27T09:49:25.396Z  
 
-```java
-class Solution {
-    public int[] twoSum(int[] nums, int target) {
+```py
+class Solution:
+    def twoSum(self, nums: list[int], target: int) -> list[int]:
+        hashMap=dict()
+
+        for i in range(0,len(nums)):
+            diff=target-nums[i]
+            if diff in hashMap:
+                first=hashMap[diff]
+                return [first,i]
+            else:
+                hashMap[nums[i]]=i
+        return []
         
-        int[] ans=new int[2];
-        HashMap<Integer,Integer> hashCheck=new HashMap<>();
-
-        for(int i=0;i<nums.length;i++){
-            int diff=target-nums[i];
-            if(hashCheck.containsKey(diff)){
-                int num1=hashCheck.get(diff);
-                int num2=i;
-                ans[0]=num1;
-                ans[1]=num2;
-                return ans;
-            }else{
-                hashCheck.put(nums[i],i);
-            }
-        }
-        return ans;
-    }
-}
 ```
 
 ---
