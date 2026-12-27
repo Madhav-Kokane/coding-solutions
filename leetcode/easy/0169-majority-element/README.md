@@ -44,9 +44,9 @@ Output: 2
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 19 MB  
-**Submitted:** 2026-12-27T11:56:02.429Z  
+**Runtime:** 12 ms (beats 49.93%)  
+**Memory:** 21.6 MB (beats 10.57%)  
+**Submitted:** 2026-12-27T11:56:07.898Z  
 
 ```py
 class Solution:
@@ -56,9 +56,9 @@ class Solution:
         for i in range(1,len(nums)):
             if cnt==0:
                 temp=nums[i]
-                
+
             if temp==nums[i]:
-                cnt=cnt=1
+                cnt=cnt+1
             else:
                 cnt=cnt-1
 
