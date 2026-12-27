@@ -4,14 +4,14 @@
 
 ## Problem
 
-Given an array `nums` of size `n`, return  *the majority element*.
+Given an array `nums` of size `n`, return *the majority element*.
 
 The majority element is the element that appears more than `⌊n / 2⌋` times. You may assume that the majority element always exists in the array.
 
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
@@ -32,61 +32,37 @@ Output: 2
 
  **Constraints:** 
 
-- n == nums.length
-- 1 <= n <= 5 * 104
-- -109 <= nums[i] <= 109
+- `n == nums.length`
+- `1 <= n <= 5 * 104`
+- `-109 <= nums[i] <= 109`
 - The input is generated such that a majority element will exist in the array.
 
  
 
- **Follow-up:**  Could you solve the problem in linear time and in `O(1)` space?
+ **Follow-up:** Could you solve the problem in linear time and in `O(1)` space?
 
 ## Solution
 
-**Language:** Java  
+**Language:** Python  
 **Runtime:** 0 ms  
-**Memory:** 42.1 MB  
-**Submitted:** 2026-11-30T10:23:19.519Z  
+**Memory:** 19 MB  
+**Submitted:** 2026-12-27T11:56:02.429Z  
 
-```java
-class Solution {
-    public int majorityElement(int[] nums) {
-        /*
-        HashMap<Integer,Integer> mp=new HashMap<>();
-        int n=nums.length;
+```py
+class Solution:
+    def majorityElement(self, nums: list[int]) -> int:
+        cnt=1
+        temp=nums[0]
+        for i in range(1,len(nums)):
+            if cnt==0:
+                temp=nums[i]
+                
+            if temp==nums[i]:
+                cnt=cnt=1
+            else:
+                cnt=cnt-1
 
-        for(int i=0;i<n;i++){
-            int num=nums[i];
-            mp.put(num,mp.getOrDefault(num,0)+1);
-        }
-
-        for(int i=0;i<n;i++){
-            int freq=mp.get(nums[i]);
-            int req=n/2;
-            if(freq>req){
-                return nums[i];
-            }
-        }
-        return n/2;
-        */
-
-        int n=nums.length;
-        int ele=nums[0];
-        int count=1;
-        for(int i=1;i<n;i++){
-            if(count == 0){
-                ele=nums[i];
-            }
-
-            if(ele==nums[i]){
-                count++;
-            }else{
-                count--;
-            }
-        }
-        return ele;
-    }
-}
+        return temp
 ```
 
 ---
