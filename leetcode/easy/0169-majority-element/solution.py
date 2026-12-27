@@ -5,9 +5,9 @@ class Solution:
         for i in range(1,len(nums)):
             if cnt==0:
                 temp=nums[i]
-                
+
             if temp==nums[i]:
-                cnt=cnt=1
+                cnt=cnt+1
             else:
                 cnt=cnt-1
 
