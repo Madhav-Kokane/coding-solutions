@@ -51,14 +51,14 @@ Explanation: The subarray [5,4,-1,7,8] has the largest sum 23.
 ## Solution
 
 **Language:** Python  
-**Runtime:** 0 ms  
-**Memory:** 18.8 MB  
-**Submitted:** 2026-12-27T11:20:35.573Z  
+**Runtime:** 27 ms (beats 85.80%)  
+**Memory:** 31.3 MB (beats 54.36%)  
+**Submitted:** 2026-12-27T11:20:40.763Z  
 
 ```py
 class Solution:
     def maxSubArray(self, nums: list[int]) -> int:
-        maxSum=0
+        maxSum=-math.inf
         sumn=0
         for i in nums:
             sumn=sumn+i
