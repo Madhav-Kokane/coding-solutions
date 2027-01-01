@@ -6,12 +6,12 @@
 
 You are given an integer array `nums`.
 
-Return the  **third distinct maximum**  number in this array. If the third  **maximum**  does not exist, return the  **maximum**  number.
+Return the **third distinct maximum** number in this array. If the third **maximum** does not exist, return the **maximum** number.
 
  
 
 Original
-Java
+Python3
  **Example 1:** 
 
 ```
@@ -52,48 +52,41 @@ The third distinct maximum is 1.
 
  **Constraints:** 
 
-- 1 <= nums.length <= 104
-- -231 <= nums[i] <= 231 - 1
+- `1 <= nums.length <= 104`
+- `-231 <= nums[i] <= 231 - 1`
 
  
 
- **Follow up:**  Can you find an `O(n)` solution?
+ **Follow up:** Can you find an `O(n)` solution?
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 1 ms (beats 99.44%)  
-**Memory:** 44 MB (beats 89.97%)  
-**Submitted:** 2026-12-01T09:06:55.333Z  
+**Language:** Python  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 19.8 MB (beats 63.76%)  
+**Submitted:** 2027-01-01T10:02:42.734Z  
 
-```java
-class Solution {
-    public int thirdMax(int[] nums) {
-        long firstMax=Long.MIN_VALUE;
-        long secondMax=Long.MIN_VALUE;
-        long thirdMax=Long.MIN_VALUE;
+```py
+class Solution:
+    def thirdMax(self, nums: list[int]) -> int:
+        first=-math.inf
+        second=-math.inf
+        third=-math.inf
 
-        for(int it : nums){
-            if(it>firstMax){
-                thirdMax=secondMax;
-                secondMax=firstMax;
-                firstMax=it;
-            }else if(it>secondMax && it!=firstMax){
-                thirdMax=secondMax;
-                secondMax=it;
-            }else if(it>thirdMax && it!=secondMax && it!=firstMax){
-                thirdMax=it;
-            }
-        }
+        for i in nums:
+            if i>first:
+                third=second
+                second=first
+                first=i
+            elif i>second and i<first:
+                third=second
+                second=i
+            elif i>third and i<second:
+                third=i
         
-
-        if(thirdMax == Long.MIN_VALUE){
-            return (int)firstMax;
-        }
-
-        return (int)thirdMax;
-    }
-}
+        if third==(-math.inf):
+            return first
+        return third
 ```
 
 ---
