@@ -1,10 +1,9 @@
 class Solution:
     def runningSum(self, nums: list[int]) -> list[int]:
+        sum=0
         result=list()
-        sumn=0
-
         for i in nums:
-            sumn+=i
-            result.append(sumn)
+            sum=sum+i
+            result.append(sum)
         return result
         
