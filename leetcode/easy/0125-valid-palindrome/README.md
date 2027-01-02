@@ -4,12 +4,14 @@
 
 ## Problem
 
-A phrase is a  **palindrome**  if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+A phrase is a **palindrome** if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
 
-Given a string `s`, return `true` *if it is a  **palindrome**, or* `false` *otherwise*.
+Given a string `s`, return `true` *if it is a **palindrome**, or* `false` *otherwise*.
 
  
 
+Original
+Python3
  **Example 1:** 
 
 ```
@@ -42,41 +44,38 @@ Since an empty string reads the same forward and backward, it is a palindrome.
 
  **Constraints:** 
 
-- 1 <= s.length <= 2 * 105
-- s consists only of printable ASCII characters.
+- `1 <= s.length <= 2 * 105`
+- `s` consists only of printable ASCII characters.
 
 ## Solution
 
-**Language:** Java  
-**Runtime:** 7 ms (beats 34.02%)  
-**Memory:** 51.4 MB (beats 5.15%)  
-**Submitted:** 2026-08-21T06:48:50.256Z  
+**Language:** Python  
+**Runtime:** 24 ms (beats 5.27%)  
+**Memory:** 33.2 MB (beats 6.62%)  
+**Submitted:** 2027-01-02T06:14:34.566Z  
 
-```java
-class Solution {
-    public boolean isTrue(String s,int i,int j){
-        if(i>=j){
-            return true;
-        }
+```py
+class Solution:
+    def check(self,i,j,s) -> bool:
+        if i>=j:
+            return True
+        
+        if i<j and not s[i].isalnum():
+            return self.check(i+1,j,s)
+        
+        if i<j and not s[j].isalnum():
+            return self.check(i,j-1,s)
+        
+        if i<j and s[i].lower() != s[j].lower():
+            return False
+        
+        return self.check(i+1,j-1,s)
 
-        while(i<j && !Character.isLetterOrDigit(s.charAt(i))){
-            i++;
-        }
-
-        while(i<j && !Character.isLetterOrDigit(s.charAt(j))){
-            j--;
-        }
-
-        if(Character.toLowerCase(s.charAt(i)) != Character.toLowerCase(s.charAt(j))){
-            return false;
-        }
-
-        return isTrue(s,i+1,j-1);
-    }
-    public boolean isPalindrome(String s) {
-        return isTrue(s,0,s.length()-1);
-    }
-}
+    
+    def isPalindrome(self, s: str) -> bool:
+        n=len(s)
+        return self.check(0,n-1,s)
+        
 ```
 
 ---
